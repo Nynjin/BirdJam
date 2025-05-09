@@ -6,36 +6,9 @@
             "id": "885226a8-d9bf-4040-a81c-312054397df2",
             "actions": [
                 {
-                    "name": "Strafe",
-                    "type": "PassThrough",
-                    "id": "76179285-2500-437c-9cf8-d844d9eda1d0",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Roll",
-                    "type": "PassThrough",
-                    "id": "a2033c32-f47f-4237-88d3-6b570ed5e711",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "PItch",
-                    "type": "PassThrough",
-                    "id": "76c37108-6df5-4904-81c8-9df4ab479583",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Yaw",
-                    "type": "PassThrough",
-                    "id": "2adb0c76-1552-4cb8-bcc6-265faed6ef54",
+                    "name": "StartFly",
+                    "type": "Button",
+                    "id": "c8c0eef0-5d1b-4c2e-a2a5-bc6e10dc8d9d",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
@@ -44,136 +17,15 @@
             ],
             "bindings": [
                 {
-                    "name": "StrafeKeyboard",
-                    "id": "f2abef8c-2d3d-4a21-8dc6-884ea759f240",
-                    "path": "1DAxis",
+                    "name": "",
+                    "id": "736041ae-97df-498e-a4e4-c773f29b2006",
+                    "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Strafe",
-                    "isComposite": true,
+                    "action": "StartFly",
+                    "isComposite": false,
                     "isPartOfComposite": false
-                },
-                {
-                    "name": "negative",
-                    "id": "8e980623-e4a6-4053-9906-22f98a9ac090",
-                    "path": "<Keyboard>/a",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Strafe",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "positive",
-                    "id": "8e2e4051-1060-49d3-b59d-6fa8e3758960",
-                    "path": "<Keyboard>/d",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Strafe",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "RollKeyboard",
-                    "id": "0024b510-fae2-49ad-90ef-2fec82234586",
-                    "path": "1DAxis",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Roll",
-                    "isComposite": true,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "negative",
-                    "id": "36aa9442-37c4-4815-bff0-04eb0ee418d0",
-                    "path": "<Keyboard>/q",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Roll",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "positive",
-                    "id": "fad29728-d827-4c55-9e21-19adf230587d",
-                    "path": "<Keyboard>/e",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Roll",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "Mouse",
-                    "id": "76248283-6f93-465e-8ced-f1762e763140",
-                    "path": "1DAxis",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Yaw",
-                    "isComposite": true,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "negative",
-                    "id": "1c1712fd-22b6-4b4a-aa6f-f720d6b89bb2",
-                    "path": "<Mouse>/delta/left",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Yaw",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "positive",
-                    "id": "f7d58a09-8a95-496f-8e54-f82a694f682c",
-                    "path": "<Mouse>/delta/right",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Yaw",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "1D Axis",
-                    "id": "8cbb3709-b338-4ca6-b1a7-32fa0bd8bdb3",
-                    "path": "1DAxis",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "PItch",
-                    "isComposite": true,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "negative",
-                    "id": "46d4505e-8039-4544-9d2b-b37928fe7561",
-                    "path": "<Keyboard>/w",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "PItch",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "positive",
-                    "id": "5211eacf-8739-4e18-97ff-906cf623a2c2",
-                    "path": "<Keyboard>/s",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "PItch",
-                    "isComposite": false,
-                    "isPartOfComposite": true
                 }
             ]
         }

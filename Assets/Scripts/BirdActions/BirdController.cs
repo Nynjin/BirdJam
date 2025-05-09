@@ -14,15 +14,25 @@ public class BirdController : MonoBehaviour
 
     private int _currentHealth;
 
+    [SerializeField]
+    private Transform respawnPoint;
+
+    private Grab _grabComponent;
+
+    private bool _startedFlying;
+
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
         Cursor.lockState = CursorLockMode.Locked;
         _currentHealth = maxHealth;
+        _grabComponent = GetComponentInChildren<Grab>();
+        Respawn();
     }
     private void Update()
     {
         transform.forward = camera.forward;
+        if(_startedFlying)
         _rb.velocity = transform.forward * speed;
     }
 
@@ -34,9 +44,29 @@ public class BirdController : MonoBehaviour
         }
     }
 
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.layer == 7)
+            GetDamaged(1);
+    }
+
+    public void OnStartFly()
+    {
+        if (!_startedFlying)
+            _startedFlying = true;
+    }
     private void Die()
     {
         //Afficher scene game over
+        _grabComponent.OnDeath();
+        Respawn();
+    }
+
+    private void Respawn()
+    {
+        _startedFlying = false;
+        _rb.velocity = Vector3.zero;
+        transform.position = respawnPoint.position;
     }
 
     public void Grab()

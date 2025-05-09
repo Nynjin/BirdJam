@@ -39,6 +39,7 @@ public class Grab : MonoBehaviour
         //Call game manager to add point and change nest size
         for (int i = 0; i < itemGrabbedCount; i++)
         {
+            GameManager.Instance.AddPoints(3);//Maybe have points based on the resource collected
             GameObject.Destroy(items[i]);
         }
 
@@ -52,5 +53,15 @@ public class Grab : MonoBehaviour
         transform.parent = grabHolder;
         transform.position = grabHolder.position;
         itemGrabbedCount++;
+    }
+    public void OnDeath()
+    {
+        for (int i = 0; i < itemGrabbedCount; i++)
+        {
+            GameObject.Destroy(items[i]);
+        }
+
+        items.Clear();
+        itemGrabbedCount = 0;
     }
 }
