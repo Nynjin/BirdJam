@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -48,5 +49,29 @@ public class GameManager : MonoBehaviour
     {
         score += points;
         Debug.Log("Actual Score: " + score);
+    }
+
+    public void SaveScores() 
+    {
+        int[] top10 = new int[10];
+
+        for (int i = 0; i < top10.Length; i++)
+        {
+            if(score > PlayerPrefs.GetInt("Top" + i))
+            {
+                PlayerPrefs.SetInt("Top"+i, score);
+                break;
+            }
+        }
+    }
+
+    public int[] GetTopScores()
+    {
+        int[] top10 = new int[10];
+        for (int i = 0; i < top10.Length; i++)
+        {
+            top10[i] = PlayerPrefs.GetInt("Top" + i);
+        }
+        return top10;
     }
 }
