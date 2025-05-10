@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -47,13 +48,20 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
-        //Start timmer
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        SceneManager.LoadScene(1);
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name != "Level")
+            return;
         timer = Timer.Register(gameDuration,
             onUpdate: OnTimerUpdate,
             onComplete: OnTimerCompleted);
-    }
 
-   
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
 
     public void AddPoints(int points)
     {
