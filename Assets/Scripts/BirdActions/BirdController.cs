@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 public class BirdController : MonoBehaviour
 {
@@ -39,6 +40,9 @@ public class BirdController : MonoBehaviour
 
     private float _stopTimer = 0f;
 
+    [SerializeField]
+    private Image stopCooldownBar;
+
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
@@ -56,6 +60,7 @@ public class BirdController : MonoBehaviour
         if (_stopTimer > 0f)
         {
             _stopTimer -= Time.deltaTime;
+            stopCooldownBar.fillAmount = 1 - (_stopTimer / _stopCooldown);
         }
     }
 
