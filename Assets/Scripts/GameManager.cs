@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +12,10 @@ public class GameManager : MonoBehaviour
 
     private BirdController birdController;
     private int score;
+
+    private Timer timer;
+    [SerializeField]
+    private float gameDuration = 60f;//Time in seconds
 
     private void Awake()
     {
@@ -40,10 +45,15 @@ public class GameManager : MonoBehaviour
         
     }
 
-    void StartGame()
+    public void StartGame()
     {
         //Start timmer
+        timer = Timer.Register(gameDuration,
+            onUpdate: OnTimerUpdate,
+            onComplete: OnTimerCompleted);
     }
+
+   
 
     public void AddPoints(int points)
     {
@@ -73,5 +83,17 @@ public class GameManager : MonoBehaviour
             top10[i] = PlayerPrefs.GetInt("Top" + i);
         }
         return top10;
+    }
+
+    private void OnTimerCompleted()
+    {
+        //StopGame
+        Debug.Log("Game stop");
+    }
+
+    private void OnTimerUpdate(float obj)
+    {
+        //Change timmer visual
+        Debug.Log(gameDuration-obj);
     }
 }

@@ -28,6 +28,7 @@ public class BirdController : MonoBehaviour
         _currentHealth = maxHealth;
         _grabComponent = GetComponentInChildren<Grab>();
         Respawn();
+        GameManager.Instance.StartGame();
     }
     private void Update()
     {
