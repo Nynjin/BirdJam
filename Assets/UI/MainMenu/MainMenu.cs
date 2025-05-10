@@ -27,12 +27,11 @@ public class MainMenu : MonoBehaviour
     {
         settingsMenu.SetActive(true);
         gameObject.SetActive(false);
-        //SceneManager.LoadScene("OptionsScene");
     }
 
     private void PlayGame()
     {
-        //SceneManager.LoadScene("LevelOne");
+        GameManager.Instance.StartGame();
     }
 
 }
