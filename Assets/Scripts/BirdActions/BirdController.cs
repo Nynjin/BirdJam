@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
 
 public class BirdController : MonoBehaviour
 {
@@ -20,6 +22,12 @@ public class BirdController : MonoBehaviour
     private Grab _grabComponent;
 
     private bool _startedFlying;
+
+    [SerializeField]
+    private GameObject deathVFX;
+
+    [SerializeField]
+    private Renderer birdRenderer;
 
     private void Start()
     {
@@ -58,8 +66,7 @@ public class BirdController : MonoBehaviour
     private void Die()
     {
         //Afficher scene game over
-        _grabComponent.OnDeath();
-        Respawn();
+        StartCoroutine(WaitForDeath());
     }
 
     private void Respawn()
@@ -72,5 +79,19 @@ public class BirdController : MonoBehaviour
     public void Grab()
     {
       
+    }
+
+    private IEnumerator WaitForDeath()
+    {
+        GameObject vfx = Instantiate(deathVFX, transform.position, Quaternion.identity);
+        vfx.SetActive(true);
+        _startedFlying = false;
+        _rb.velocity = Vector3.zero;
+        birdRenderer.enabled = false;
+        yield return new WaitForSeconds(1f);
+        _grabComponent.OnDeath();
+        birdRenderer.enabled = true;
+        Respawn();
+        Destroy(vfx);
     }
 }
