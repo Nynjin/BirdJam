@@ -83,6 +83,11 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public bool IsTopScore()
+    {
+        return score > PlayerPrefs.GetInt("Top0");
+    }
+
     public int[] GetTopScores()
     {
         int[] top10 = new int[10];
@@ -95,13 +100,22 @@ public class GameManager : MonoBehaviour
 
     private void OnTimerCompleted()
     {
-        //StopGame
         Debug.Log("Game stop");
+        SceneManager.LoadScene(2);
     }
 
     private void OnTimerUpdate(float obj)
     {
         //Change timmer visual
         Debug.Log(gameDuration-obj);
+    }
+    public int GetScore() { 
+        return score;
+    }
+
+    public void Replay()
+    {
+        score = 0;
+        StartGame();
     }
 }
