@@ -29,6 +29,16 @@ public class BirdController : MonoBehaviour
     [SerializeField]
     private Renderer birdRenderer;
 
+    private float _deathVFXDuration = 1f;
+
+    [SerializeField]
+    private float _stopCooldown = 5f;
+
+    [SerializeField]
+    private float _stopDuration = 2f;
+
+    private float _stopTimer = 0f;
+
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
@@ -42,6 +52,11 @@ public class BirdController : MonoBehaviour
         transform.forward = camera.forward;
         if(_startedFlying)
         _rb.velocity = transform.forward * speed;
+
+        if (_stopTimer > 0f)
+        {
+            _stopTimer -= Time.deltaTime;
+        }
     }
 
     public void GetDamaged(int damage)
@@ -63,6 +78,16 @@ public class BirdController : MonoBehaviour
         if (!_startedFlying)
             _startedFlying = true;
     }
+
+    public void OnStopFly()
+    {
+        if (_startedFlying && _stopTimer <= 0f)
+        {
+            _stopTimer = _stopCooldown;
+            StartCoroutine(StopFlying());
+        }
+    }
+
     private void Die()
     {
         //Afficher scene game over
@@ -76,9 +101,12 @@ public class BirdController : MonoBehaviour
         transform.position = respawnPoint.position;
     }
 
-    public void Grab()
+    private IEnumerator StopFlying()
     {
-      
+        _startedFlying = false;
+        _rb.velocity = Vector3.zero;
+        yield return new WaitForSeconds(_stopDuration);
+        _startedFlying = true;
     }
 
     private IEnumerator WaitForDeath()
@@ -88,7 +116,7 @@ public class BirdController : MonoBehaviour
         _startedFlying = false;
         _rb.velocity = Vector3.zero;
         birdRenderer.enabled = false;
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(_deathVFXDuration);
         _grabComponent.OnDeath();
         birdRenderer.enabled = true;
         Respawn();
