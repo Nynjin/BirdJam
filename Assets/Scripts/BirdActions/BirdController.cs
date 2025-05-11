@@ -9,6 +9,8 @@ public class BirdController : MonoBehaviour
     private Transform camera;
 
     [SerializeField]
+    private float maxSpeed = 60f;
+
     private float speed;
 
     [SerializeField]
@@ -38,10 +40,13 @@ public class BirdController : MonoBehaviour
     [SerializeField]
     private float _stopDuration = 2f;
 
-    private float _stopTimer = 0f;
+    [SerializeField]
+    private float _dashDuration = 2f;
+
+    private float _abilityTimer = 0f;
 
     [SerializeField]
-    private Image stopCooldownBar;
+    private Image AbilityCooldownBar;
 
     [Header("Sounds")]
     [SerializeField]
@@ -63,10 +68,10 @@ public class BirdController : MonoBehaviour
         if(_startedFlying)
             _rb.velocity = transform.forward * speed;
 
-        if (_stopTimer > 0f)
+        if (_abilityTimer > 0f)
         {
-            _stopTimer -= Time.deltaTime;
-            stopCooldownBar.fillAmount = 1 - (_stopTimer / _stopCooldown);
+            _abilityTimer -= Time.deltaTime;
+            AbilityCooldownBar.fillAmount = 1 - (_abilityTimer / _stopCooldown);
         }
     }
 
@@ -88,13 +93,18 @@ public class BirdController : MonoBehaviour
     {
         if (!_startedFlying && _canFly)
             _startedFlying = true;
+        else if (_startedFlying && _abilityTimer <= 0f)
+        {
+            _abilityTimer = _stopCooldown;
+            StartCoroutine(Dash());
+        }
     }
 
     public void OnStopFly()
     {
-        if (_startedFlying && _stopTimer <= 0f)
+        if (_startedFlying && _abilityTimer <= 0f)
         {
-            _stopTimer = _stopCooldown;
+            _abilityTimer = _stopCooldown;
             StartCoroutine(StopFlying());
         }
     }
@@ -112,6 +122,13 @@ public class BirdController : MonoBehaviour
         _rb.velocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
         transform.position = respawnPoint.position;
+    }
+
+    private IEnumerator Dash()
+    {
+        speed = maxSpeed * 2;
+        yield return new WaitForSeconds(_dashDuration);
+        speed = maxSpeed;
     }
 
     private IEnumerator StopFlying()
