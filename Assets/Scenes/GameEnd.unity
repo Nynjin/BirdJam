@@ -2418,7 +2418,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  scaleDuration: 2.45
+  scaleDuration: 2.4
   musicPlayer: {fileID: 96197308}
   scoreClip: {fileID: 8300000, guid: 118801ccc5cc9c74bbcad47f9990c826, type: 3}
 --- !u!4 &1782069373
@@ -2718,7 +2718,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  scaleDuration: 2.45
+  scaleDuration: 2.4
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
