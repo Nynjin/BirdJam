@@ -37,7 +37,7 @@ public class EndScoreHandler : MonoBehaviour
     {
         // Initialize with base scale
         score = 100;
-        targetScale = Vector3.one * (nest.localScale.x + GameManager.Instance.GetScore() * scalePerPoint);
+        targetScale = Vector3.one * (nest.localScale.x + 1000 * scalePerPoint);
         Debug.Log(targetScale);
         //transform.localScale = targetScale;
         startScale = nest.localScale;

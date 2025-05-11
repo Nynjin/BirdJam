@@ -25,7 +25,7 @@ public class ScoreUI : MonoBehaviour
         root.Q<Button>("Menu").clicked += ReturnMenu;
         buttonContainer = root.Q<VisualElement>("daBoutonnesse");
         scoreText = root.Q<Label>("ScoreValue");
-        score = GameManager.Instance.GetScore();
+        score = 1000;
         /*if (GameManager.Instance.IsTopScore())
             NewTopScore();*/
         GameManager.Instance.SaveScores();
