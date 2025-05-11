@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class Grab : MonoBehaviour
@@ -9,6 +10,8 @@ public class Grab : MonoBehaviour
     private Transform grabHolder;
     [SerializeField]
     private int maxItemGrabbed;
+    [SerializeField]
+    private int pointPerItem = 25;
 
     private int itemGrabbedCount;
 
@@ -16,6 +19,15 @@ public class Grab : MonoBehaviour
 
     [SerializeField]
     private AudioClip grabSound;
+
+    [SerializeField]
+    private TextMeshProUGUI uiItemGrabbed;
+
+    [SerializeField]
+    private TextMeshProUGUI scoreUI;
+
+    [SerializeField]
+    private float scoreFadeDuration;
     // Start is called before the first frame update
     void Start()
     {
@@ -39,15 +51,20 @@ public class Grab : MonoBehaviour
 
     private void DropRessources()
     {
+        if (itemGrabbedCount == 0)
+            return;
         //Call game manager to add point and change nest size
         for (int i = 0; i < itemGrabbedCount; i++)
         {
-            GameManager.Instance.AddPoints(3);//Maybe have points based on the resource collected
+            GameManager.Instance.AddPoints(pointPerItem);//Maybe have points based on the resource collected
             GameObject.Destroy(items[i]);
         }
 
         items.Clear();
+        scoreUI.text = "+" + (itemGrabbedCount * pointPerItem);
         itemGrabbedCount = 0;
+        StartCoroutine(FadeInOut());
+        uiItemGrabbed.text = itemGrabbedCount + "/3";
     }
 
     private void GradRessource(Transform transform)
@@ -57,6 +74,7 @@ public class Grab : MonoBehaviour
         transform.position = grabHolder.position;
         transform.Rotate(90,0,0);
         itemGrabbedCount++;
+        uiItemGrabbed.text = itemGrabbedCount.ToString()+"/3";
         AudioSource.PlayClipAtPoint(grabSound, transform.position);
     }
     public void OnDeath()
@@ -69,5 +87,31 @@ public class Grab : MonoBehaviour
 
         items.Clear();
         itemGrabbedCount = 0;
+    }
+
+    private IEnumerator FadeTextAlpha(float startAlpha, float endAlpha, float duration)
+    {
+        Color originalColor = scoreUI.color;
+        float timer = 0f;
+
+        while (timer <= duration)
+        {
+            float alpha = Mathf.Lerp(startAlpha, endAlpha, timer / duration);
+            scoreUI.color = new Color(originalColor.r, originalColor.g, originalColor.b, alpha);
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        scoreUI.color = new Color(originalColor.r, originalColor.g, originalColor.b, endAlpha);
+    }
+
+    private IEnumerator FadeInOut()
+    {
+        // Fade In
+        yield return StartCoroutine(FadeTextAlpha(0f, 1f, scoreFadeDuration));
+        // Optional: Wait before fading out
+        yield return new WaitForSeconds(0.5f);
+        // Fade Out
+        yield return StartCoroutine(FadeTextAlpha(1f, 0f, scoreFadeDuration));
     }
 }

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -18,6 +19,8 @@ public class GameManager : MonoBehaviour
     private int numberOfRessourcesToSpawn = 10;
 
     private Spawner[] spawners;
+
+    private TextMeshProUGUI timerUI;
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -60,6 +63,8 @@ public class GameManager : MonoBehaviour
         spawners = GameObject.FindObjectsOfType<Spawner>();
         for (int i = 0; i < numberOfRessourcesToSpawn; i++)
             SpawnRessource();
+
+        timerUI = GameObject.FindGameObjectWithTag("TimerUI").GetComponent<TextMeshProUGUI>();
         timer = Timer.Register(gameDuration,
             onUpdate: OnTimerUpdate,
             onComplete: OnTimerCompleted);
@@ -112,7 +117,11 @@ public class GameManager : MonoBehaviour
 
     private void OnTimerUpdate(float obj)
     {
-        //Change timmer visual
+        int timeLeft = Mathf.FloorToInt(gameDuration - obj);
+        timerUI.text = timeLeft.ToString();
+        if (timeLeft<=20)
+            timerUI.color = Color.red;
+
         Debug.Log(gameDuration-obj);
     }
     public int GetScore() { 

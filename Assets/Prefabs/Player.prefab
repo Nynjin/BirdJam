@@ -263,6 +263,9 @@ MonoBehaviour:
   grabHolder: {fileID: 1590882781802177671}
   maxItemGrabbed: 3
   grabSound: {fileID: 8300000, guid: e7a41d99ba49d944da3c84c86ec0f798, type: 3}
+  uiItemGrabbed: {fileID: 0}
+  scoreUI: {fileID: 0}
+  scoreFadeDuration: 0.2
 --- !u!1001 &5823458782889730077
 PrefabInstance:
   m_ObjectHideFlags: 0

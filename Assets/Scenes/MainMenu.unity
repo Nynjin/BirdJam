@@ -734,7 +734,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2863255564674182953, guid: c34f9f937a2c6d24f92cb8e1cdf2be3f, type: 3}
       propertyPath: numberOfRessourcesToSpawn
-      value: 6
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 3205570198175846688, guid: c34f9f937a2c6d24f92cb8e1cdf2be3f, type: 3}
       propertyPath: m_LocalPosition.x
