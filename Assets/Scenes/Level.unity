@@ -31410,6 +31410,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8265418743101435507, guid: 6c98437acb8c4374f95b6eb54538edf4, type: 3}
   m_PrefabInstance: {fileID: 558203060}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &558203062 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5690164350083403807, guid: 6c98437acb8c4374f95b6eb54538edf4, type: 3}
+  m_PrefabInstance: {fileID: 558203060}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &558300435
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57623,15 +57628,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7841070369604426279, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.091725275
+      value: 0.09172527
       objectReference: {fileID: 0}
     - target: {fileID: 7841070369604426279, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.13031094
+      value: 0.1303109
       objectReference: {fileID: 0}
     - target: {fileID: 7841070369604426279, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.012108438
+      value: -0.012108434
       objectReference: {fileID: 0}
     - target: {fileID: 8120529307332044606, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_Follow
@@ -116041,6 +116046,10 @@ PrefabInstance:
       propertyPath: scoreUI
       value: 
       objectReference: {fileID: 1364144215}
+    - target: {fileID: 5807296942818759108, guid: a44b7d4c8c6a45445b82dd2763ea561e, type: 3}
+      propertyPath: nestZone
+      value: 
+      objectReference: {fileID: 558203062}
     - target: {fileID: 5807296942818759108, guid: a44b7d4c8c6a45445b82dd2763ea561e, type: 3}
       propertyPath: uiItemGrabbed
       value: 

@@ -28,6 +28,8 @@ public class Grab : MonoBehaviour
 
     [SerializeField]
     private float scoreFadeDuration;
+    [SerializeField]
+    private GameObject nestZone;
     // Start is called before the first frame update
     void Start()
     {
@@ -63,6 +65,7 @@ public class Grab : MonoBehaviour
         items.Clear();
         scoreUI.text = "+" + (itemGrabbedCount * pointPerItem);
         itemGrabbedCount = 0;
+        nestZone.SetActive(false);
         StartCoroutine(FadeInOut());
         uiItemGrabbed.text = itemGrabbedCount + "/3";
     }
@@ -76,6 +79,7 @@ public class Grab : MonoBehaviour
         itemGrabbedCount++;
         uiItemGrabbed.text = itemGrabbedCount.ToString()+"/3";
         AudioSource.PlayClipAtPoint(grabSound, transform.position);
+        nestZone.SetActive(true);
     }
     public void OnDeath()
     {
