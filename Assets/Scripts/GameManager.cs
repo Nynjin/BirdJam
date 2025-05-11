@@ -56,6 +56,7 @@ public class GameManager : MonoBehaviour
     {
         if (scene.name != "Level")
             return;
+        Cursor.lockState = CursorLockMode.Locked;
         timer = Timer.Register(gameDuration,
             onUpdate: OnTimerUpdate,
             onComplete: OnTimerCompleted);
@@ -101,6 +102,7 @@ public class GameManager : MonoBehaviour
     private void OnTimerCompleted()
     {
         Debug.Log("Game stop");
+        Cursor.lockState = CursorLockMode.Confined;
         SceneManager.LoadScene(2);
     }
 

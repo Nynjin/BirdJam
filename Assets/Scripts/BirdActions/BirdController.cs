@@ -46,7 +46,6 @@ public class BirdController : MonoBehaviour
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
-        Cursor.lockState = CursorLockMode.Locked;
         _currentHealth = maxHealth;
         _grabComponent = GetComponentInChildren<Grab>();
         Respawn();
