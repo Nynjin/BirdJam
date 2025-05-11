@@ -13,6 +13,9 @@ public class Grab : MonoBehaviour
     private int itemGrabbedCount;
 
     private List<GameObject> items = new List<GameObject>();
+
+    [SerializeField]
+    private AudioClip grabSound;
     // Start is called before the first frame update
     void Start()
     {
@@ -53,12 +56,14 @@ public class Grab : MonoBehaviour
         transform.parent = grabHolder;
         transform.position = grabHolder.position;
         itemGrabbedCount++;
+        AudioSource.PlayClipAtPoint(grabSound, transform.position);
     }
     public void OnDeath()
     {
         for (int i = 0; i < itemGrabbedCount; i++)
         {
             GameObject.Destroy(items[i]);
+            GameManager.Instance.SpawnRessource();
         }
 
         items.Clear();

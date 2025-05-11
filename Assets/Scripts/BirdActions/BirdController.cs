@@ -43,6 +43,11 @@ public class BirdController : MonoBehaviour
     [SerializeField]
     private Image stopCooldownBar;
 
+    [Header("Sounds")]
+    [SerializeField]
+    private AudioClip featherImpact;
+    [SerializeField]
+    private AudioClip birdScream;
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
@@ -119,6 +124,8 @@ public class BirdController : MonoBehaviour
         vfx.SetActive(true);
         _startedFlying = false;
         _rb.velocity = Vector3.zero;
+        AudioSource.PlayClipAtPoint(birdScream, transform.position);
+        AudioSource.PlayClipAtPoint(featherImpact, transform.position);
         birdRenderer.enabled = false;
         yield return new WaitForSeconds(_deathVFXDuration);
         _grabComponent.OnDeath();

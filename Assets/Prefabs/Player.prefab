@@ -60,6 +60,8 @@ MonoBehaviour:
   _stopCooldown: 5
   _stopDuration: 2
   stopCooldownBar: {fileID: 0}
+  featherImpact: {fileID: 8300000, guid: f51b64593a0a6c6498e2b92caa5392f4, type: 3}
+  birdScream: {fileID: 8300000, guid: a47dce6f06b775d44861be1fed65f6a2, type: 3}
 --- !u!54 &4337609722939448103
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -260,6 +262,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   grabHolder: {fileID: 1590882781802177671}
   maxItemGrabbed: 3
+  grabSound: {fileID: 8300000, guid: e7a41d99ba49d944da3c84c86ec0f798, type: 3}
 --- !u!1001 &5823458782889730077
 PrefabInstance:
   m_ObjectHideFlags: 0
