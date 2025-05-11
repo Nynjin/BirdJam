@@ -2392,7 +2392,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nest: {fileID: 1989753136}
   camera: {fileID: 1685532620}
-  scalePerPoint: 0.1
+  scalePerPoint: 0.02
   cameraBackingSpeed: 1
   scaleCurve:
     serializedVersion: 2
