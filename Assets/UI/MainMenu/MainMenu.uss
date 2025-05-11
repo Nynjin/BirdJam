@@ -7,7 +7,7 @@
     -unity-font: url('project://database/Library/unity%20default%20resources?fileID=10102&guid=0000000000000000e000000000000000&type=0#LegacyRuntime');
     font-size: 200%;
     -unity-text-align: upper-center;
-    background-color: rgba(68, 68, 68, 0.31);
+    background-color: rgb(80, 80, 80);
     -unity-font-style: bold;
     color: rgb(255, 255, 255);
     border-top-left-radius: 24px;
@@ -15,10 +15,10 @@
     border-bottom-right-radius: 24px;
     border-bottom-left-radius: 24px;
     margin-right: 0;
-    padding-top: 0;
-    padding-right: 0;
-    padding-bottom: 0;
-    padding-left: 0;
+    padding-top: 1%;
+    padding-right: 1%;
+    padding-bottom: 1%;
+    padding-left: 1%;
     -unity-background-image-tint-color: rgb(255, 255, 255);
     -unity-background-scale-mode: stretch-to-fill;
 }
