@@ -1,7 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -18,6 +14,10 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private float gameDuration = 60f;//Time in seconds
 
+    [SerializeField]
+    private int numberOfRessourcesToSpawn = 10;
+
+    private Spawner[] spawners;
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -57,6 +57,9 @@ public class GameManager : MonoBehaviour
         if (scene.name != "Level")
             return;
         Cursor.lockState = CursorLockMode.Locked;
+        spawners = GameObject.FindObjectsOfType<Spawner>();
+        for (int i = 0; i < numberOfRessourcesToSpawn; i++)
+            SpawnRessource();
         timer = Timer.Register(gameDuration,
             onUpdate: OnTimerUpdate,
             onComplete: OnTimerCompleted);
@@ -67,6 +70,7 @@ public class GameManager : MonoBehaviour
     public void AddPoints(int points)
     {
         score += points;
+        SpawnRessource();
         Debug.Log("Actual Score: " + score);
     }
 
@@ -119,5 +123,10 @@ public class GameManager : MonoBehaviour
     {
         score = 0;
         StartGame();
+    }
+
+    private void SpawnRessource()
+    {
+        spawners[Random.Range(0, spawners.Length)].SpwanItem();
     }
 }

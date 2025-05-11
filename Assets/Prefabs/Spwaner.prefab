@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2432110213851809394
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6863276550079739891}
+  - component: {fileID: 2277235602098640673}
+  m_Layer: 0
+  m_Name: Spwaner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6863276550079739891
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2432110213851809394}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2277235602098640673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2432110213851809394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01c38c7a82f1ad442b647226267fdf12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemToSpawn:
+  - {fileID: 2118685993299571155, guid: 6ff9def00a742db42884e633215eea1f, type: 3}
+  - {fileID: 4661483207025997962, guid: d5d63c2e7366171478dce9522dd212d1, type: 3}
+  - {fileID: 5191911031121427699, guid: dc7392d47691ef24a8958a5d60944c94, type: 3}
+  - {fileID: 6405936015773604046, guid: 22342758ee9af0b47a8e635ee1677c63, type: 3}
+  - {fileID: 4646536303067758937, guid: 6ed2da830a8d5474285c6f5d2d362dbd, type: 3}
+  - {fileID: 4067514465816616493, guid: 56e75a34cb1d51940ac10d9718dbbedc, type: 3}
+  - {fileID: 937929599640469112, guid: 554752ad2940e3b4ca282fecdc00bd2a, type: 3}
+  - {fileID: 6503037158336973610, guid: 423296f76eb0b7e4fab58ea3db65a3d3, type: 3}
+  - {fileID: 390211557513522076, guid: 5db72f0d654202a4e8952fd5783b60ee, type: 3}
+  - {fileID: 2845532746210497700, guid: f2beca0b1892f384f8882415b7bfcb27, type: 3}
+  - {fileID: 4780347174728259980, guid: 236001d3ecbb52c489b11122420302a3, type: 3}
+  - {fileID: 6448479609541506890, guid: a7ddfea5724b0fe4692bb07d3bc1fbed, type: 3}
+  - {fileID: 6405936015773604046, guid: 22342758ee9af0b47a8e635ee1677c63, type: 3}
