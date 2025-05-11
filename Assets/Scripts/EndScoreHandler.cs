@@ -55,7 +55,6 @@ public class EndScoreHandler : MonoBehaviour
             if (t >= 1f)
             {
                 isScaling = false;
-                menu.SetActive(true);
             }
         }
     }
