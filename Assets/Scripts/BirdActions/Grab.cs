@@ -92,6 +92,7 @@ public class Grab : MonoBehaviour
         items.Clear();
         itemGrabbedCount = 0;
         nestZone.SetActive(false);
+        uiItemGrabbed.text = itemGrabbedCount + "/3";
     }
 
     private IEnumerator FadeTextAlpha(float startAlpha, float endAlpha, float duration)
