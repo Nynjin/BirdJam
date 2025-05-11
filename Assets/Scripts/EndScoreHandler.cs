@@ -24,7 +24,9 @@ public class EndScoreHandler : MonoBehaviour
     private float scaleDuration = 1f;
 
     [SerializeField]
-    private GameObject menu;
+    private AudioSource musicPlayer;
+    [SerializeField]
+    private AudioClip scoreClip;
 
     private Vector3 targetScale;
     private Vector3 startScale;
@@ -40,6 +42,7 @@ public class EndScoreHandler : MonoBehaviour
         //transform.localScale = targetScale;
         startScale = nest.localScale;
         isScaling = true;
+        AudioSource.PlayClipAtPoint(scoreClip, transform.position);
         camera.LookAt(nest);
     }
 
@@ -55,6 +58,7 @@ public class EndScoreHandler : MonoBehaviour
             if (t >= 1f)
             {
                 isScaling = false;
+                musicPlayer.Play();
             }
         }
     }
