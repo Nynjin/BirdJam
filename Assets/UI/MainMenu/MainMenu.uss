@@ -1,0 +1,17 @@
+.button {
+    margin-top: 10%;
+    margin-bottom: 10%;
+    margin-left: 20%;
+    height: 10%;
+    width: 150%;
+    -unity-font: url('project://database/Library/unity%20default%20resources?fileID=10102&guid=0000000000000000e000000000000000&type=0#LegacyRuntime');
+    font-size: 200%;
+    -unity-text-align: upper-center;
+    background-color: rgb(91, 73, 0);
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-bottom-right-radius: 24px;
+    border-bottom-left-radius: 24px;
+}

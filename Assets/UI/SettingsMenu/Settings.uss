@@ -1,0 +1,40 @@
+VisualElement {
+}
+
+.button {
+    width: 40%;
+    height: 24%;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-bottom-right-radius: 24px;
+    border-bottom-left-radius: 24px;
+    background-color: rgb(91, 73, 0);
+    font-size: 200%;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+}
+
+.dropdown {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.optionText {
+    font-size: 100%;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+}
+
+.unity-popup-field {
+}
+
+.unity-popup-field__input {
+    -unity-background-image-tint-color: rgb(1, 180, 169);
+    background-color: rgb(91, 73, 0);
+}
+
+.unity-base-popup-field__arrow {
+    background-color: rgba(255, 255, 255, 0);
+    background-image: url('project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1304905567622442630&guid=736746a143528664f87156b1e89d68de&type=3#arrow-down@2x');
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-font-style: normal;
+}

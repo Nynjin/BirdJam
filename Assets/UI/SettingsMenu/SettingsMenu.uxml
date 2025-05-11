@@ -1,17 +1,20 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0);">
-        <ui:Label tabindex="-1" text="Settings" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SettingsLabel" />
-        <ui:VisualElement style="flex-grow: 1;">
-            <ui:DropdownField label="Resolution" index="-1" choices="System.Collections.Generic.List`1[System.String]" name="Resolutions" />
-            <ui:Toggle label="FullScreen" name="FullScreen" />
-            <ui:DropdownField label="Quality" index="-1" choices="System.Collections.Generic.List`1[System.String]" name="Quality" />
-            <ui:VisualElement style="flex-grow: 1;">
-                <ui:SliderInt picking-mode="Ignore" label="Volume" value="42" high-value="100" name="Sound" />
-                <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SoundValue" />
-            </ui:VisualElement>
-            <ui:VisualElement name="ButtonContainer" style="flex-grow: 1;">
-                <ui:Button text="Back" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Back" />
-                <ui:Button text="Apply" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Apply" />
+    <Style src="project://database/Assets/UI/SettingsMenu/Settings.uss?fileID=7433441132597879392&amp;guid=c4bbe7d62af68b641b8355a4aa9ca576&amp;type=3#Settings" />
+    <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); justify-content: center; align-items: center; width: 100%;">
+        <ui:VisualElement style="flex-grow: 1; width: 60%; background-color: rgba(89, 89, 89, 0.46); border-top-left-radius: 24px; border-top-right-radius: 24px; border-bottom-right-radius: 24px; border-bottom-left-radius: 24px;">
+            <ui:VisualElement name="VisualElement" style="flex-grow: 1; width: 100%; background-image: url(&apos;project://database/Assets/Images/Pattern.png?fileID=2800000&amp;guid=ae835ad56ca64b142a30f38b4f6180b7&amp;type=3#Pattern&apos;); height: 100%; border-top-left-radius: 24px; border-top-right-radius: 24px; border-bottom-right-radius: 24px; border-bottom-left-radius: 24px; padding-top: 20px; padding-right: 20px; padding-bottom: 20px; padding-left: 20px;">
+                <ui:Label tabindex="-1" text="Settings" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SettingsLabel" style="align-items: center; -unity-text-align: upper-center; font-size: 40%; -unity-font-style: bold; color: rgb(255, 255, 255);" />
+                <ui:DropdownField label="Resolution" index="-1" choices="System.Collections.Generic.List`1[System.String]" name="Resolutions" class="dropdown optionText" />
+                <ui:Toggle label="FullScreen" name="FullScreen" class="optionText" />
+                <ui:DropdownField label="Quality" index="-1" choices="System.Collections.Generic.List`1[System.String]" name="Quality" class="dropdown optionText" />
+                <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+                    <ui:SliderInt picking-mode="Ignore" label="Volume" value="42" high-value="100" name="Sound" class="optionText" />
+                    <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SoundValue" class="optionText" />
+                </ui:VisualElement>
+                <ui:VisualElement name="ButtonContainer" style="flex-grow: 1; align-self: auto; justify-content: space-around; align-items: center; flex-direction: row;">
+                    <ui:Button text="Back" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Back" class="button" />
+                    <ui:Button text="Apply" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Apply" class="button" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
