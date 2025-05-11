@@ -77,6 +77,6 @@ Material:
     - _CausticColor: {r: 4, g: 4, b: 4, a: 0}
     - _FoamColor: {r: 1, g: 1, b: 1, a: 0}
     - _FoamSpeed: {r: 0, g: -0.1, b: 0, a: 0}
-    - _MainColor: {r: 0.2, g: 0.2431373, b: 0.3490196, a: 1}
+    - _MainColor: {r: 0.5310609, g: 0.5903417, b: 0.735849, a: 1}
     - _ShoreColor: {r: 0.3058824, g: 0.4901961, b: 0.4941177, a: 1}
   m_BuildTextureStacks: []

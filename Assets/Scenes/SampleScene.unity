@@ -697,7 +697,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -800.2923, y: -644.7235}
+  m_AnchoredPosition: {x: -800.29224, y: -644.72345}
   m_SizeDelta: {x: -1640.584, y: -1329.446}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &729239202
@@ -707,7 +707,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 729239200}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
@@ -739,7 +739,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 0}
   m_FillRect: {fileID: 0}
   m_HandleRect: {fileID: 0}
@@ -943,8 +943,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.04722231, y: 0.13072374, z: -0.006233705, w: 0.990274}
-  m_LocalPosition: {x: -1.8164532, y: 5.16, z: -6.7602143}
+  m_LocalRotation: {x: 0.047222316, y: 0.13072371, z: -0.0062337047, w: 0.990274}
+  m_LocalPosition: {x: -1.816453, y: 5.16, z: -6.7602143}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1564,8 +1564,8 @@ Canvas:
   m_GameObject: {fileID: 1605357203}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
+  m_RenderMode: 1
+  m_Camera: {fileID: 963194227}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -2138,15 +2138,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1869957953512803822, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.13072371
+      value: 0.1307237
       objectReference: {fileID: 0}
     - target: {fileID: 1869957953512803822, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.0062337047
+      value: -0.006233704
       objectReference: {fileID: 0}
     - target: {fileID: 4461277369680240548, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.8164532
+      value: -1.816453
       objectReference: {fileID: 0}
     - target: {fileID: 4461277369680240548, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2190,7 +2190,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6669721504257803750, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.98181665
+      value: 0.9818167
       objectReference: {fileID: 0}
     - target: {fileID: 6669721504257803750, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.x
@@ -2198,11 +2198,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6669721504257803750, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.12960729
+      value: 0.12960728
       objectReference: {fileID: 0}
     - target: {fileID: 6669721504257803750, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.01815214
+      value: -0.018152133
       objectReference: {fileID: 0}
     - target: {fileID: 7841070369604426279, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.x
@@ -2210,11 +2210,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7841070369604426279, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.13031094
+      value: 0.13031088
       objectReference: {fileID: 0}
     - target: {fileID: 7841070369604426279, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.012108436
+      value: -0.01210843
       objectReference: {fileID: 0}
     - target: {fileID: 8120529307332044606, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_Follow
