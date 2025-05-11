@@ -125,7 +125,7 @@ public class GameManager : MonoBehaviour
         StartGame();
     }
 
-    private void SpawnRessource()
+    public void SpawnRessource()
     {
         spawners[Random.Range(0, spawners.Length)].SpwanItem();
     }

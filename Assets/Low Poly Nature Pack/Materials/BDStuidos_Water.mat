@@ -109,7 +109,7 @@ Material:
     - _FoamCutout: 0.17
     - _FoamDepth: 0.27
     - _FoamFalloff: 2
-    - _FoamShoreWidth: 0.82
+    - _FoamShoreWidth: 2
     - _FoamTiling: 0.26
     - _GlossMapScale: 1
     - _Glossiness: 0.5

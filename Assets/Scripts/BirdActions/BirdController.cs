@@ -43,6 +43,13 @@ public class BirdController : MonoBehaviour
     [SerializeField]
     private Image stopCooldownBar;
 
+    [Header("Sounds")]
+    [SerializeField]
+    private AudioClip featherImpact;
+    [SerializeField]
+    private AudioClip birdScream;
+
+    private bool _canFly = true;
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
@@ -54,7 +61,7 @@ public class BirdController : MonoBehaviour
     {
         transform.forward = camera.forward;
         if(_startedFlying)
-        _rb.velocity = transform.forward * speed;
+            _rb.velocity = transform.forward * speed;
 
         if (_stopTimer > 0f)
         {
@@ -79,7 +86,7 @@ public class BirdController : MonoBehaviour
 
     public void OnStartFly()
     {
-        if (!_startedFlying)
+        if (!_startedFlying && _canFly)
             _startedFlying = true;
     }
 
@@ -101,7 +108,9 @@ public class BirdController : MonoBehaviour
     private void Respawn()
     {
         _startedFlying = false;
+        _canFly = true;
         _rb.velocity = Vector3.zero;
+        _rb.angularVelocity = Vector3.zero;
         transform.position = respawnPoint.position;
     }
 
@@ -118,7 +127,11 @@ public class BirdController : MonoBehaviour
         GameObject vfx = Instantiate(deathVFX, transform.position, Quaternion.identity);
         vfx.SetActive(true);
         _startedFlying = false;
+        _canFly = false;
         _rb.velocity = Vector3.zero;
+        _rb.angularVelocity= Vector3.zero;
+        AudioSource.PlayClipAtPoint(birdScream, transform.position);
+        AudioSource.PlayClipAtPoint(featherImpact, transform.position);
         birdRenderer.enabled = false;
         yield return new WaitForSeconds(_deathVFXDuration);
         _grabComponent.OnDeath();
