@@ -23,4 +23,10 @@ public class Spawner : MonoBehaviour
         int item = Random.Range(0, itemToSpawn.Count-1);
         GameObject.Instantiate(itemToSpawn[item],transform.position,Quaternion.identity);
     }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawSphere(transform.position, 1f);
+    }
 }

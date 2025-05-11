@@ -55,6 +55,7 @@ public class Grab : MonoBehaviour
         items.Add(transform.gameObject);
         transform.parent = grabHolder;
         transform.position = grabHolder.position;
+        transform.Rotate(90,0,0);
         itemGrabbedCount++;
         AudioSource.PlayClipAtPoint(grabSound, transform.position);
     }
