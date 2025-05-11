@@ -3,13 +3,13 @@ VisualElement {
 
 .button {
     width: 40%;
-    height: 24%;
+    height: 30%;
     border-top-left-radius: 24px;
     border-top-right-radius: 24px;
     border-bottom-right-radius: 24px;
     border-bottom-left-radius: 24px;
-    background-color: rgb(91, 73, 0);
-    font-size: 200%;
+    background-color: rgb(75, 75, 75);
+    font-size: 150%;
     -unity-font-style: bold;
     color: rgb(255, 255, 255);
 }
@@ -29,7 +29,7 @@ VisualElement {
 
 .unity-popup-field__input {
     -unity-background-image-tint-color: rgb(1, 180, 169);
-    background-color: rgb(91, 73, 0);
+    background-color: rgb(75, 75, 75);
 }
 
 .unity-base-popup-field__arrow {
@@ -37,4 +37,35 @@ VisualElement {
     background-image: url('project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1304905567622442630&guid=736746a143528664f87156b1e89d68de&type=3#arrow-down@2x');
     -unity-background-scale-mode: stretch-to-fill;
     -unity-font-style: normal;
+}
+
+.unity-toggle__checkmark {
+    background-color: rgb(75, 75, 75);
+    -unity-text-outline-width: 0;
+    -unity-text-outline-color: rgba(255, 255, 255, 0);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-left-color: rgb(149, 149, 149);
+    border-right-color: rgb(149, 149, 149);
+    border-top-color: rgb(149, 149, 149);
+    border-bottom-color: rgb(149, 149, 149);
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    justify-content: flex-start;
+    align-self: center;
+    align-items: center;
+    flex-direction: column-reverse;
+    color: rgb(255, 255, 255);
+    -unity-text-align: upper-left;
+    cursor: initial;
+    -unity-font-style: normal;
+    opacity: 1;
+}
+
+.unity-toggle__input {
+    justify-content: flex-end;
 }
