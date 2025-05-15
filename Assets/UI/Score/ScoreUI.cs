@@ -22,10 +22,10 @@ public class ScoreUI : MonoBehaviour
     {
         VisualElement root = GetComponent<UIDocument>().rootVisualElement;
         root.Q<Button>("Replay").clicked += GameManager.Instance.Replay;
-        root.Q<Button>("Menu").clicked += ReturnMenu;
+        root.Q<Button>("Menu").clicked += GameManager.Instance.ReturnToMenu;
         buttonContainer = root.Q<VisualElement>("daBoutonnesse");
         scoreText = root.Q<Label>("ScoreValue");
-        score = 1000;
+        score = GameManager.Instance.GetScore();
         /*if (GameManager.Instance.IsTopScore())
             NewTopScore();*/
         GameManager.Instance.SaveScores();
@@ -53,10 +53,5 @@ public class ScoreUI : MonoBehaviour
     private void NewTopScore()
     {
         throw new NotImplementedException();
-    }
-
-    private void ReturnMenu()
-    {
-        SceneManager.LoadScene(0);
     }
 }

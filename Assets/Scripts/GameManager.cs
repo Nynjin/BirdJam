@@ -131,7 +131,27 @@ public class GameManager : MonoBehaviour
     public void Replay()
     {
         score = 0;
+        Cursor.lockState = CursorLockMode.Locked;
         StartGame();
+    }
+
+    public void ReturnToMenu()
+    {
+        score = 0;
+        Cursor.lockState = CursorLockMode.Confined;
+        SceneManager.LoadScene(0);
+    }
+
+    public void OnReturnToMenu()
+    {
+        if(SceneManager.GetActiveScene().name == "Level")
+               ReturnToMenu();
+    }
+
+    public void OnRestart()
+    {
+        if (SceneManager.GetActiveScene().name == "Level")
+            Replay();
     }
 
     public void SpawnRessource()
