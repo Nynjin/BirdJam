@@ -9,9 +9,7 @@ public class BirdController : MonoBehaviour
     private Transform camera;
 
     [SerializeField]
-    private float maxSpeed = 60f;
-
-    private float speed;
+    private float speed = 60f;
 
     [SerializeField]
     private int maxHealth;
@@ -34,19 +32,6 @@ public class BirdController : MonoBehaviour
 
     private float _deathVFXDuration = 1f;
 
-    [SerializeField]
-    private float _stopCooldown = 5f;
-
-    [SerializeField]
-    private float _stopDuration = 2f;
-
-    [SerializeField]
-    private float _dashDuration = 2f;
-
-    private float _abilityTimer = 0f;
-
-    [SerializeField]
-    private Image AbilityCooldownBar;
 
     [Header("Sounds")]
     [SerializeField]
@@ -65,13 +50,23 @@ public class BirdController : MonoBehaviour
     private void Update()
     {
         transform.forward = camera.forward;
-        if(_startedFlying)
-            _rb.velocity = transform.forward * speed;
-
-        if (_abilityTimer > 0f)
+        if (_startedFlying)
         {
-            _abilityTimer -= Time.deltaTime;
-            AbilityCooldownBar.fillAmount = 1 - (_abilityTimer / _stopCooldown);
+            if (Input.GetMouseButton(1)) 
+            {
+                _rb.velocity = transform.forward * speed / 3f; 
+            }
+            else
+            {
+                if (Input.GetMouseButton(0)) 
+                {
+                    _rb.velocity = transform.forward * speed * 3f; 
+                }
+                else
+                {
+                    _rb.velocity = transform.forward * speed;
+                }
+            }
         }
     }
 
@@ -92,20 +87,8 @@ public class BirdController : MonoBehaviour
     public void OnStartFly()
     {
         if (!_startedFlying && _canFly)
+        {
             _startedFlying = true;
-        else if (_startedFlying && _abilityTimer <= 0f)
-        {
-            _abilityTimer = _stopCooldown;
-            StartCoroutine(Dash());
-        }
-    }
-
-    public void OnStopFly()
-    {
-        if (_startedFlying && _abilityTimer <= 0f)
-        {
-            _abilityTimer = _stopCooldown;
-            StartCoroutine(StopFlying());
         }
     }
 
@@ -122,21 +105,6 @@ public class BirdController : MonoBehaviour
         _rb.velocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
         transform.position = respawnPoint.position;
-    }
-
-    private IEnumerator Dash()
-    {
-        speed = maxSpeed * 2;
-        yield return new WaitForSeconds(_dashDuration);
-        speed = maxSpeed;
-    }
-
-    private IEnumerator StopFlying()
-    {
-        _startedFlying = false;
-        _rb.velocity = Vector3.zero;
-        yield return new WaitForSeconds(_stopDuration);
-        _startedFlying = true;
     }
 
     private IEnumerator WaitForDeath()
