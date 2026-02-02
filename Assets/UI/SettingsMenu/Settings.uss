@@ -1,0 +1,84 @@
+VisualElement {
+}
+
+.button {
+    width: 40%;
+    height: 30%;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-bottom-right-radius: 24px;
+    border-bottom-left-radius: 24px;
+    background-color: rgb(75, 75, 75);
+    font-size: 150%;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+}
+
+.dropdown {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.optionText {
+    font-size: 100%;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+}
+
+.unity-popup-field {
+}
+
+.unity-popup-field__input {
+    -unity-background-image-tint-color: rgb(1, 180, 169);
+    background-color: rgb(75, 75, 75);
+}
+
+.unity-base-popup-field__arrow {
+    background-color: rgba(255, 255, 255, 0);
+    background-image: url('project://database/Assets/Images/icons8-arrow-32.png?fileID=21300000&guid=41afc342c938ee04c905fc63a42701ae&type=3#icons8-arrow-32');
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-font-style: normal;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    width: 2%;
+    height: 200%;
+}
+
+.unity-toggle__checkmark {
+    background-color: rgb(75, 75, 75);
+    -unity-text-outline-width: 0;
+    -unity-text-outline-color: rgba(255, 255, 255, 0);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-left-color: rgb(149, 149, 149);
+    border-right-color: rgb(149, 149, 149);
+    border-top-color: rgb(149, 149, 149);
+    border-bottom-color: rgb(149, 149, 149);
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    justify-content: flex-start;
+    align-self: center;
+    align-items: center;
+    flex-direction: column-reverse;
+    color: rgb(255, 255, 255);
+    -unity-text-align: upper-left;
+    cursor: initial;
+    -unity-font-style: normal;
+    opacity: 1;
+    background-image: none;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}
+
+.unity-toggle__input {
+    justify-content: flex-end;
+}
+
+.unity-base-slider__drag-container {
+    margin-left: 1%;
+}
+
+.unity-toggle__input:checked .unity-toggle__checkmark {
+    background-image: url('project://database/Assets/Images/checkmark-xxl.png?fileID=21300000&guid=b75575d7e31d5d742b48fb9bf2eedb6d&type=3#checkmark-xxl');
+}

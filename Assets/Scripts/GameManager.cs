@@ -1,0 +1,161 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class GameManager : MonoBehaviour
+{
+
+    private static GameManager instance = null;
+    public static GameManager Instance => instance;
+
+    private BirdController birdController;
+    private int score;
+
+    private Timer timer;
+    [SerializeField]
+    private float gameDuration = 60f;//Time in seconds
+
+    [SerializeField]
+    private int numberOfRessourcesToSpawn = 10;
+
+    private Spawner[] spawners;
+
+    private TextMeshProUGUI timerUI;
+    private void Awake()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+        else
+        {
+            instance = this;
+        }
+        DontDestroyOnLoad(this.gameObject);
+        score = 0;
+    }
+
+    
+    // Start is called before the first frame update
+    void Start()
+    {
+        birdController = GameObject.FindFirstObjectByType<BirdController>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public void StartGame()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        SceneManager.LoadScene(1);
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name != "Level")
+            return;
+        Cursor.lockState = CursorLockMode.Locked;
+        spawners = GameObject.FindObjectsOfType<Spawner>();
+        for (int i = 0; i < numberOfRessourcesToSpawn; i++)
+            SpawnRessource();
+
+        timerUI = GameObject.FindGameObjectWithTag("TimerUI").GetComponent<TextMeshProUGUI>();
+        timer = Timer.Register(gameDuration,
+            onUpdate: OnTimerUpdate,
+            onComplete: OnTimerCompleted);
+
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    public void AddPoints(int points)
+    {
+        score += points;
+        SpawnRessource();
+        Debug.Log("Actual Score: " + score);
+    }
+
+    public void SaveScores() 
+    {
+        int[] top10 = new int[10];
+
+        for (int i = 0; i < top10.Length; i++)
+        {
+            if(score > PlayerPrefs.GetInt("Top" + i))
+            {
+                PlayerPrefs.SetInt("Top"+i, score);
+                break;
+            }
+        }
+    }
+
+    public bool IsTopScore()
+    {
+        return score > PlayerPrefs.GetInt("Top0");
+    }
+
+    public int[] GetTopScores()
+    {
+        int[] top10 = new int[10];
+        for (int i = 0; i < top10.Length; i++)
+        {
+            top10[i] = PlayerPrefs.GetInt("Top" + i);
+        }
+        return top10;
+    }
+
+    private void OnTimerCompleted()
+    {
+        Debug.Log("Game stop");
+        Cursor.lockState = CursorLockMode.Confined;
+        SceneManager.LoadScene(2);
+    }
+
+    private void OnTimerUpdate(float obj)
+    {
+        int timeLeft = Mathf.FloorToInt(gameDuration - obj);
+        timerUI.text = timeLeft.ToString();
+        if (timeLeft<=20)
+            timerUI.color = Color.red;
+
+        Debug.Log(gameDuration-obj);
+    }
+    public int GetScore() { 
+        return score;
+    }
+
+    public void Replay()
+    {
+        score = 0;
+        Cursor.lockState = CursorLockMode.Locked;
+        StartGame();
+    }
+
+    public void ReturnToMenu()
+    {
+        score = 0;
+        Cursor.lockState = CursorLockMode.Confined;
+        SceneManager.LoadScene(0);
+    }
+
+    public void OnReturnToMenu()
+    {
+        if(SceneManager.GetActiveScene().name == "Level")
+               ReturnToMenu();
+    }
+
+    public void OnRestart()
+    {
+        if (SceneManager.GetActiveScene().name == "Level")
+            Replay();
+    }
+
+    public void SpawnRessource()
+    {
+        spawners[Random.Range(0, spawners.Length)].SpwanItem();
+    }
+}

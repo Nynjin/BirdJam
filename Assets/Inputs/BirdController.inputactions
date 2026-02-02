@@ -1,0 +1,82 @@
+{
+    "name": "BirdController",
+    "maps": [
+        {
+            "name": "Move",
+            "id": "885226a8-d9bf-4040-a81c-312054397df2",
+            "actions": [
+                {
+                    "name": "StartFly",
+                    "type": "Button",
+                    "id": "c8c0eef0-5d1b-4c2e-a2a5-bc6e10dc8d9d",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "736041ae-97df-498e-a4e4-c773f29b2006",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "StartFly",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "SceneNav",
+            "id": "d8c2196e-7ec4-42af-ad06-720f150e275b",
+            "actions": [
+                {
+                    "name": "ReturnToMenu",
+                    "type": "Button",
+                    "id": "319f470c-d5ad-4f75-a272-34cba26e11d1",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Restart",
+                    "type": "Button",
+                    "id": "36dff6de-844e-448a-99b1-4bba1ec7ae15",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "5ae86d60-4913-422a-a5b5-414f17cdc0c8",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ReturnToMenu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ef3bf8da-fe2a-4ac9-a506-cc58c0d68b54",
+                    "path": "<Keyboard>/backspace",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Restart",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
