@@ -46,6 +46,8 @@ public class BirdController : MonoBehaviour
     private Vector3 _visualOffset;
     private Quaternion _visualRotation;
 
+    private ControlsPopup _controlsPopup;
+
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
@@ -54,6 +56,7 @@ public class BirdController : MonoBehaviour
         _visualRotation = Quaternion.Inverse(transform.rotation) * _visual.rotation;
         _currentHealth = maxHealth;
         _grabComponent = GetComponentInChildren<Grab>();
+        _controlsPopup = FindAnyObjectByType<ControlsPopup>();
         Respawn();
     }
 
@@ -100,6 +103,13 @@ public class BirdController : MonoBehaviour
 
     public void OnStartFly()
     {
+        // The click closing the popup does not launch the bird
+        if (_controlsPopup != null && _controlsPopup.IsOpen)
+        {
+            _controlsPopup.Close();
+            return;
+        }
+
         if (!_startedFlying && _canFly)
         {
             _startedFlying = true;
