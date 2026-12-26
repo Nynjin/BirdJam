@@ -54,17 +54,17 @@ public class BirdController : MonoBehaviour
         {
             if (Input.GetMouseButton(1)) 
             {
-                _rb.velocity = transform.forward * speed / 3f; 
+                _rb.linearVelocity = transform.forward * speed / 3f; 
             }
             else
             {
                 if (Input.GetMouseButton(0)) 
                 {
-                    _rb.velocity = transform.forward * speed * 3f; 
+                    _rb.linearVelocity = transform.forward * speed * 3f; 
                 }
                 else
                 {
-                    _rb.velocity = transform.forward * speed;
+                    _rb.linearVelocity = transform.forward * speed;
                 }
             }
         }
@@ -102,7 +102,7 @@ public class BirdController : MonoBehaviour
     {
         _startedFlying = false;
         _canFly = true;
-        _rb.velocity = Vector3.zero;
+        _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
         transform.position = respawnPoint.position;
     }
@@ -113,7 +113,7 @@ public class BirdController : MonoBehaviour
         vfx.SetActive(true);
         _startedFlying = false;
         _canFly = false;
-        _rb.velocity = Vector3.zero;
+        _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity= Vector3.zero;
         AudioSource.PlayClipAtPoint(birdScream, transform.position);
         AudioSource.PlayClipAtPoint(featherImpact, transform.position);
