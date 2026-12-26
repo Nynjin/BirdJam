@@ -22,6 +22,8 @@ You can dash forward with the left mouse button to go faster, or slow down with 
 
 - Mouse Movements : Turn camera around
 
+- Space : Bird vision, reveals the nearest twigs for a few seconds (then recharges)
+
 - Escape : Exit to Title Screen
 
 - Backspace : Restart the game
