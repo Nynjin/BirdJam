@@ -30,6 +30,10 @@ public class Grab : MonoBehaviour
     private float scoreFadeDuration;
     [SerializeField]
     private GameObject nestZone;
+
+    public bool IsFull => itemGrabbedCount >= maxItemGrabbed;
+    public Transform Nest => nestZone.transform;
+
     // Start is called before the first frame update
     void Start()
     {
