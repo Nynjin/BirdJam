@@ -21,6 +21,8 @@ public class GameManager : MonoBehaviour
     private Spawner[] spawners;
 
     private TextMeshProUGUI timerUI;
+
+    private bool _isLoading;
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -51,14 +53,18 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
+        if (_isLoading)
+            return;
+        _isLoading = true;
         SceneManager.sceneLoaded += OnSceneLoaded;
-        SceneManager.LoadScene(1);
+        SceneManager.LoadSceneAsync(1);
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.name != "Level")
             return;
+        _isLoading = false;
         Cursor.lockState = CursorLockMode.Locked;
         spawners = GameObject.FindObjectsOfType<Spawner>();
         for (int i = 0; i < numberOfRessourcesToSpawn; i++)
@@ -121,8 +127,6 @@ public class GameManager : MonoBehaviour
         timerUI.text = timeLeft.ToString();
         if (timeLeft<=20)
             timerUI.color = Color.red;
-
-        Debug.Log(gameDuration-obj);
     }
     public int GetScore() { 
         return score;

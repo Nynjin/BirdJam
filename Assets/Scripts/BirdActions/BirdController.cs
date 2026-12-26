@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.UI;
+using Cinemachine;
 
 public class BirdController : MonoBehaviour
 {
@@ -40,34 +41,47 @@ public class BirdController : MonoBehaviour
     private AudioClip birdScream;
 
     private bool _canFly = true;
+
+    private Transform _visual;
+    private Vector3 _visualOffset;
+    private Quaternion _visualRotation;
+
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
+        _visual = GetComponentInChildren<Animator>().transform;
+        _visualOffset = Quaternion.Inverse(transform.rotation) * (_visual.position - transform.position);
+        _visualRotation = Quaternion.Inverse(transform.rotation) * _visual.rotation;
         _currentHealth = maxHealth;
         _grabComponent = GetComponentInChildren<Grab>();
         Respawn();
     }
-    private void Update()
+
+    // Runs with physics and goes through the Rigidbody: writing to the transform
+    // would cancel its interpolation and make the flight stutter.
+    private void FixedUpdate()
     {
-        transform.forward = camera.forward;
-        if (_startedFlying)
-        {
-            if (Input.GetMouseButton(1)) 
-            {
-                _rb.velocity = transform.forward * speed / 3f; 
-            }
-            else
-            {
-                if (Input.GetMouseButton(0)) 
-                {
-                    _rb.velocity = transform.forward * speed * 3f; 
-                }
-                else
-                {
-                    _rb.velocity = transform.forward * speed;
-                }
-            }
-        }
+        Vector3 direction = camera.forward;
+        _rb.angularVelocity = Vector3.zero;
+        _rb.MoveRotation(Quaternion.LookRotation(direction));
+
+        if (!_startedFlying)
+            return;
+
+        float currentSpeed = speed;
+        if (Input.GetMouseButton(1))
+            currentSpeed = speed / 3f;
+        else if (Input.GetMouseButton(0))
+            currentSpeed = speed * 3f;
+
+        _rb.linearVelocity = direction * currentSpeed;
+    }
+
+    // The Rigidbody only turns at the physics rate, so the model is turned every frame.
+    private void LateUpdate()
+    {
+        Quaternion aim = Quaternion.LookRotation(camera.forward);
+        _visual.SetPositionAndRotation(transform.position + aim * _visualOffset, aim * _visualRotation);
     }
 
     public void GetDamaged(int damage)
@@ -100,11 +114,16 @@ public class BirdController : MonoBehaviour
 
     private void Respawn()
     {
+        _currentHealth = maxHealth;
         _startedFlying = false;
         _canFly = true;
-        _rb.velocity = Vector3.zero;
+        _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
+        Vector3 previousPosition = transform.position;
         transform.position = respawnPoint.position;
+        _rb.position = respawnPoint.position;
+        // Move the camera with the bird instead of letting it glide back from the crash site
+        CinemachineCore.Instance.OnTargetObjectWarped(transform, transform.position - previousPosition);
     }
 
     private IEnumerator WaitForDeath()
@@ -113,7 +132,7 @@ public class BirdController : MonoBehaviour
         vfx.SetActive(true);
         _startedFlying = false;
         _canFly = false;
-        _rb.velocity = Vector3.zero;
+        _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity= Vector3.zero;
         AudioSource.PlayClipAtPoint(birdScream, transform.position);
         AudioSource.PlayClipAtPoint(featherImpact, transform.position);
