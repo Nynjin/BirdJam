@@ -57,7 +57,9 @@ public class BirdVision : MonoBehaviour
     private bool _isActive;
 
     public bool IsActive => _isActive;
-    public bool IsReady => !_isActive && _cooldownLeft <= 0f;
+    public bool IsReady => HasGameStarted && !_isActive && _cooldownLeft <= 0f;
+    // The vision is locked until the bird is launched
+    private static bool HasGameStarted => GameManager.Instance != null && GameManager.Instance.HasStarted;
 
     private void Start()
     {
@@ -211,8 +213,8 @@ public class BirdVision : MonoBehaviour
         else
             gaugeFill.fillAmount = cooldown > 0f ? 1f - Mathf.Clamp01(_cooldownLeft / cooldown) : 1f;
 
-        bool isRecharging = !_isActive && _cooldownLeft > 0f;
-        gaugeFill.color = isRecharging ? rechargingColor : readyColor;
-        gaugeGroup.alpha = isRecharging ? 0.5f : 1f;
+        bool isUsable = _isActive || IsReady;
+        gaugeFill.color = isUsable ? readyColor : rechargingColor;
+        gaugeGroup.alpha = isUsable ? 1f : 0.5f;
     }
 }

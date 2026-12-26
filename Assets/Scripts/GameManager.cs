@@ -28,6 +28,9 @@ public class GameManager : MonoBehaviour
 
     private TextMeshProUGUI timerUI;
 
+    // False until the bird is launched for the first time
+    public bool HasStarted { get; private set; }
+
     private bool _isLoading;
     private void Awake()
     {
@@ -78,11 +81,25 @@ public class GameManager : MonoBehaviour
             SpawnRessource();
 
         timerUI = GameObject.FindGameObjectWithTag("TimerUI").GetComponent<TextMeshProUGUI>();
+        timerUI.text = Mathf.FloorToInt(gameDuration).ToString();
+        HasStarted = false;
+
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    public void OnBirdLaunched()
+    {
+        // The bird is launched again after each crash, the timer keeps running
+        if (HasStarted)
+            return;
+        HasStarted = true;
+
+        // No timer when the level is played directly from the editor
+        if (timerUI == null)
+            return;
         timer = Timer.Register(gameDuration,
             onUpdate: OnTimerUpdate,
             onComplete: OnTimerCompleted);
-
-        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
     public void AddPoints(int points)

@@ -103,6 +103,8 @@ public class BirdController : MonoBehaviour
         if (!_startedFlying && _canFly)
         {
             _startedFlying = true;
+            if (GameManager.Instance != null)
+                GameManager.Instance.OnBirdLaunched();
         }
     }
 
