@@ -54687,7 +54687,7 @@ MonoBehaviour:
   m_ShowCameraFrustum: 1
   m_IgnoreTimeScale: 0
   m_WorldUpOverride: {fileID: 0}
-  m_UpdateMethod: 2
+  m_UpdateMethod: 1
   m_BlendUpdateMethod: 1
   m_DefaultBlend:
     m_Style: 1
@@ -60269,6 +60269,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6056948466371032820, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
+      propertyPath: m_XDamping
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6056948466371032820, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
+      propertyPath: m_YDamping
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6056948466371032820, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
+      propertyPath: m_ZDamping
+      value: 0.4
+      objectReference: {fileID: 0}
     - target: {fileID: 6669721504257803750, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -60288,6 +60300,30 @@ PrefabInstance:
     - target: {fileID: 6669721504257803750, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0.018152142
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927533245681136153, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
+      propertyPath: m_XDamping
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927533245681136153, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
+      propertyPath: m_YDamping
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927533245681136153, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
+      propertyPath: m_ZDamping
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7084564390479657478, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
+      propertyPath: m_XDamping
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7084564390479657478, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
+      propertyPath: m_YDamping
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7084564390479657478, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
+      propertyPath: m_ZDamping
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 7841070369604426279, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalRotation.x
@@ -121224,6 +121260,10 @@ PrefabInstance:
     - target: {fileID: 4143475118202333235, guid: a44b7d4c8c6a45445b82dd2763ea561e, type: 3}
       propertyPath: AbilityCooldownBar
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4337609722939448103, guid: a44b7d4c8c6a45445b82dd2763ea561e, type: 3}
+      propertyPath: m_Interpolate
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4337609722939448103, guid: a44b7d4c8c6a45445b82dd2763ea561e, type: 3}
       propertyPath: m_CollisionDetection
