@@ -18,7 +18,7 @@ You can dash forward with the left mouse button to go faster, or slow down with 
 
 - Right Mouse Button : Fly slower
 
-- Left Mouse Button : Dash forward
+- Left Mouse Button : Take off (starts the timer), then dash forward
 
 - Mouse Movements : Turn camera around
 
