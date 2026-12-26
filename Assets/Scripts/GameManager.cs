@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -19,6 +20,11 @@ public class GameManager : MonoBehaviour
     private int numberOfRessourcesToSpawn = 10;
 
     private Spawner[] spawners;
+    private readonly List<Spawner> freeSpawners = new List<Spawner>();
+
+    // Ressources still waiting to be picked up in the level
+    private readonly List<GameObject> availableRessources = new List<GameObject>();
+    public IReadOnlyList<GameObject> AvailableRessources => availableRessources;
 
     private TextMeshProUGUI timerUI;
 
@@ -66,6 +72,7 @@ public class GameManager : MonoBehaviour
             return;
         _isLoading = false;
         Cursor.lockState = CursorLockMode.Locked;
+        availableRessources.Clear();
         spawners = GameObject.FindObjectsOfType<Spawner>();
         for (int i = 0; i < numberOfRessourcesToSpawn; i++)
             SpawnRessource();
@@ -160,6 +167,32 @@ public class GameManager : MonoBehaviour
 
     public void SpawnRessource()
     {
-        spawners[Random.Range(0, spawners.Length)].SpwanItem();
+        // Two ressources on the same spawner would look like a single one
+        freeSpawners.Clear();
+        foreach (Spawner spawner in spawners)
+        {
+            if (!IsOccupied(spawner))
+                freeSpawners.Add(spawner);
+        }
+
+        Spawner chosen = freeSpawners.Count > 0
+            ? freeSpawners[Random.Range(0, freeSpawners.Count)]
+            : spawners[Random.Range(0, spawners.Length)];
+        availableRessources.Add(chosen.SpwanItem());
+    }
+
+    private bool IsOccupied(Spawner spawner)
+    {
+        foreach (GameObject ressource in availableRessources)
+        {
+            if (ressource != null && (ressource.transform.position - spawner.transform.position).sqrMagnitude < 1f)
+                return true;
+        }
+        return false;
+    }
+
+    public void OnRessourceGrabbed(GameObject ressource)
+    {
+        availableRessources.Remove(ressource);
     }
 }

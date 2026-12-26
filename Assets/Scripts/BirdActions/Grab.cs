@@ -73,6 +73,7 @@ public class Grab : MonoBehaviour
     private void GradRessource(Transform transform)
     {
         items.Add(transform.gameObject);
+        GameManager.Instance.OnRessourceGrabbed(transform.gameObject);
         transform.parent = grabHolder;
         transform.position = grabHolder.position;
         transform.Rotate(90,0,0);
