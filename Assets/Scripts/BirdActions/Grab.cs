@@ -30,6 +30,10 @@ public class Grab : MonoBehaviour
     private float scoreFadeDuration;
     [SerializeField]
     private GameObject nestZone;
+
+    public bool IsFull => itemGrabbedCount >= maxItemGrabbed;
+    public Transform Nest => nestZone.transform;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -73,6 +77,7 @@ public class Grab : MonoBehaviour
     private void GradRessource(Transform transform)
     {
         items.Add(transform.gameObject);
+        GameManager.Instance.OnRessourceGrabbed(transform.gameObject);
         transform.parent = grabHolder;
         transform.position = grabHolder.position;
         transform.Rotate(90,0,0);

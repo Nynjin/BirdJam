@@ -18,10 +18,10 @@ public class Spawner : MonoBehaviour
         
     }
 
-    public void SpwanItem()
+    public GameObject SpwanItem()
     {
         int item = Random.Range(0, itemToSpawn.Count-1);
-        GameObject.Instantiate(itemToSpawn[item],transform.position,Quaternion.identity);
+        return GameObject.Instantiate(itemToSpawn[item],transform.position,Quaternion.identity);
     }
 
     private void OnDrawGizmos()
