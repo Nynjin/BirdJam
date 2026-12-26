@@ -28,6 +28,9 @@ public class GameManager : MonoBehaviour
 
     private TextMeshProUGUI timerUI;
 
+    [SerializeField, Tooltip("Plays from the main menu until the bird is launched")]
+    private AudioSource menuMusic;
+
     // False until the bird is launched for the first time
     public bool HasStarted { get; private set; }
 
@@ -45,9 +48,21 @@ public class GameManager : MonoBehaviour
         }
         DontDestroyOnLoad(this.gameObject);
         score = 0;
+        SceneManager.sceneLoaded += PlayMenuMusic;
     }
 
-    
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= PlayMenuMusic;
+    }
+
+    // Goes on without a cut when the level is started from the menu
+    private void PlayMenuMusic(Scene scene, LoadSceneMode mode)
+    {
+        if ((scene.name == "MainMenu" || scene.name == "Level") && !menuMusic.isPlaying)
+            menuMusic.Play();
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -93,6 +108,11 @@ public class GameManager : MonoBehaviour
         if (HasStarted)
             return;
         HasStarted = true;
+
+        menuMusic.Stop();
+        LevelMusic levelMusic = FindAnyObjectByType<LevelMusic>();
+        if (levelMusic != null)
+            levelMusic.Play();
 
         // No timer when the level is played directly from the editor
         if (timerUI == null)
