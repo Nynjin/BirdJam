@@ -29,7 +29,11 @@ public class BirdVisionMarker : MonoBehaviour
     [SerializeField, Tooltip("Sparkles emitted at once when they appear, so that they are seen immediately")]
     private int sparklesBurst = 18;
 
+    // Kept inside the far plane of the camera, otherwise far targets would not be drawn
+    private const float MaxFarPlaneRatio = 0.9f;
+
     private float _haloStrength;
+    private Vector3 _anchor;
 
     /// <summary>What the marker is on, or null when it is free to be reused.</summary>
     public Transform Target { get; private set; }
@@ -38,22 +42,27 @@ public class BirdVisionMarker : MonoBehaviour
     {
         Target = target;
         _haloStrength = 0f;
-        transform.position = target.position;
+        _anchor = target.position;
+        transform.position = _anchor;
         gameObject.SetActive(true);
     }
 
     /// <summary>Called every frame. With neither effect, the marker fades out and then frees itself.</summary>
-    public void Refresh(Transform viewer, bool showHalo, bool showSparkles)
+    public void Refresh(Camera viewer, bool showHalo, bool showSparkles)
     {
         // The target may have been picked up or destroyed: finish the fade where it was
         if (Target != null && (showHalo || showSparkles))
-            transform.position = Target.position;
+            _anchor = Target.position;
 
-        float distance = Vector3.Distance(transform.position, viewer.position);
+        // Brought closer in the same direction: the size follows the distance, so it looks the same
+        Vector3 viewerPosition = viewer.transform.position;
+        Vector3 offset = Vector3.ClampMagnitude(_anchor - viewerPosition, viewer.farClipPlane * MaxFarPlaneRatio);
+        transform.position = viewerPosition + offset;
+        float distance = offset.magnitude;
 
         _haloStrength = Mathf.MoveTowards(_haloStrength, showHalo ? 1f : 0f, Time.deltaTime / haloFadeDuration);
         float pulse = 1f + Mathf.Sin(Time.time * pulseSpeed) * pulseAmount;
-        halo.rotation = viewer.rotation;
+        halo.rotation = viewer.transform.rotation;
         halo.localScale = Vector3.one * (Mathf.Max(haloSize, distance * haloSizePerMeter) * pulse * _haloStrength);
 
         sparkles.transform.localScale = Vector3.one * Mathf.Max(1f, distance / sparklesFullSizeDistance);

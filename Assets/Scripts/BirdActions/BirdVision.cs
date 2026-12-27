@@ -157,7 +157,7 @@ public class BirdVision : MonoBehaviour
             if (!marker.gameObject.activeSelf)
                 continue;
             bool isRevealed = marker.Target != null && _revealed.Contains(marker.Target);
-            marker.Refresh(_camera.transform, isRevealed, isRevealed || IsNearbyRessource(marker.Target));
+            marker.Refresh(_camera, isRevealed, isRevealed || IsNearbyRessource(marker.Target));
         }
     }
 

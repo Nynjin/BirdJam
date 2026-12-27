@@ -15,11 +15,11 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.9450981, g: 0.90196085, b: 0.7686275, a: 1}
+  m_FogColor: {r: 0.77254903, g: 0.7411765, b: 0.64705884, a: 1}
   m_FogMode: 1
   m_FogDensity: 0.01
-  m_LinearFogStart: 861.7
-  m_LinearFogEnd: 1383.85
+  m_LinearFogStart: 300
+  m_LinearFogEnd: 600
   m_AmbientSkyColor: {r: 1, g: 1, b: 1, a: 1}
   m_AmbientEquatorColor: {r: 0.7169812, g: 0.71275645, b: 0.7068352, a: 1}
   m_AmbientGroundColor: {r: 0.11320752, g: 0.11320752, b: 0.11320752, a: 1}
@@ -14840,7 +14840,7 @@ Terrain:
   m_TreeMaximumFullLODCount: 50
   m_DetailObjectDistance: 250
   m_DetailObjectDensity: 1
-  m_HeightmapPixelError: 1
+  m_HeightmapPixelError: 3
   m_SplatMapDistance: 100
   m_HeightmapMinimumLODSimplification: 0
   m_HeightmapMaximumLOD: 0
@@ -23846,6 +23846,10 @@ PrefabInstance:
     - target: {fileID: 2063092800575964561, guid: 17c14119abdf88c4f90a46b43644219a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4519293506364689579, guid: 17c14119abdf88c4f90a46b43644219a, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -54700,7 +54704,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.1
-  far clip plane: 5000
+  far clip plane: 620
   field of view: 50
   orthographic: 0
   orthographic size: 10
@@ -60326,6 +60330,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: -0.0062337047
       objectReference: {fileID: 0}
+    - target: {fileID: 2026367634790168047, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
+      propertyPath: m_Lens.FarClipPlane
+      value: 620
+      objectReference: {fileID: 0}
     - target: {fileID: 4461277369680240548, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.8164532
@@ -60365,6 +60373,10 @@ PrefabInstance:
     - target: {fileID: 4461277369680240548, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4869987485378800745, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
+      propertyPath: m_Lens.FarClipPlane
+      value: 620
       objectReference: {fileID: 0}
     - target: {fileID: 6056948466371032820, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_XDamping
@@ -60434,6 +60446,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: -0.012108435
       objectReference: {fileID: 0}
+    - target: {fileID: 8056877732705856938, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
+      propertyPath: m_Lens.FarClipPlane
+      value: 620
+      objectReference: {fileID: 0}
     - target: {fileID: 8120529307332044606, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
       propertyPath: m_Follow
       value: 
@@ -60442,6 +60458,10 @@ PrefabInstance:
       propertyPath: m_LookAt
       value: 
       objectReference: {fileID: 2114845987}
+    - target: {fileID: 8120529307332044606, guid: ca82d47d7dd75294dabca6b4ae59a8b3, type: 3}
+      propertyPath: m_Lens.FarClipPlane
+      value: 620
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -120996,6 +121016,10 @@ PrefabInstance:
     - target: {fileID: 6972205508608235857, guid: cfd238df81862fc4e9b30c1bb6df0746, type: 3}
       propertyPath: m_Name
       value: BirdVision
+      objectReference: {fileID: 0}
+    - target: {fileID: 8803003645552274559, guid: cfd238df81862fc4e9b30c1bb6df0746, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
