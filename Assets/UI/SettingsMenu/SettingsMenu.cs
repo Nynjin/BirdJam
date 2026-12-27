@@ -15,6 +15,8 @@ public class SettingsMenu : MonoBehaviour
     private Toggle _fullscreenCheckbox;
     private SliderInt _volumeSlider;
     private Label _volumeValue;
+    private SliderInt _sensitivitySlider;
+    private Label _sensitivityValue;
     VisualElement root;
 
     private void Awake()
@@ -31,6 +33,9 @@ public class SettingsMenu : MonoBehaviour
         _volumeSlider = root.Q<SliderInt>("Sound");
         _volumeSlider.RegisterValueChangedCallback(OnVolumeChanged);
         _volumeValue = root.Q<Label>("SoundValue");
+        _sensitivitySlider = root.Q<SliderInt>("Sensitivity");
+        _sensitivitySlider.RegisterValueChangedCallback(OnSensitivityChanged);
+        _sensitivityValue = root.Q<Label>("SensitivityValue");
         DefaultValue();
     }
     private void Back()
@@ -49,6 +54,10 @@ public class SettingsMenu : MonoBehaviour
 
         AudioListener.volume = _volumeSlider.value / 100f;
         PlayerPrefs.SetInt("volume", _volumeSlider.value);
+
+        MouseSensitivity.Percent = _sensitivitySlider.value;
+        // The web player is not always told when the page is closed
+        PlayerPrefs.Save();
     }
 
     private void OnVolumeChanged(ChangeEvent<int> evt)
@@ -57,27 +66,40 @@ public class SettingsMenu : MonoBehaviour
         _volumeValue.text = volume + "%";
     }
 
+    private void OnSensitivityChanged(ChangeEvent<int> evt)
+    {
+        _sensitivityValue.text = evt.newValue + "%";
+    }
+
     public void DefaultValue()
     {
         Resolution[] resolutions = Screen.resolutions;
 
         List<String> formattedResolutions = resolutions.Select(res => res.width + "x" + res.height).ToList();
 
+        // Browsers give no resolution list, and a window can have any size
+        String currentResolution = Screen.width + "x" + Screen.height;
+        if (!formattedResolutions.Contains(currentResolution)) formattedResolutions.Add(currentResolution);
+
         _resolutionDropdown.choices = formattedResolutions;
-        _resolutionDropdown.value = Screen.width + "x" + Screen.height;
+        _resolutionDropdown.value = currentResolution;
 
         List<String> qualityOptions = new List<string> {"Very Low", "Low", "Medium", "High", "Very High", "Ultra" };
 
         _qualityDropdown.choices = qualityOptions;
-        int qualityIndex = PlayerPrefs.GetInt("qualityLevel");
+        int qualityIndex = PlayerPrefs.GetInt("qualityLevel", QualitySettings.GetQualityLevel());
         _qualityDropdown.index = qualityIndex;
 
         _fullscreenCheckbox.value = UnityEngine.Device.Screen.fullScreen;
 
-        int volume = PlayerPrefs.GetInt("volume");
+        int volume = PlayerPrefs.GetInt("volume", Mathf.RoundToInt(AudioListener.volume * 100f));
         _volumeSlider.value = volume;
 
         _volumeValue.text = volume + "%";
+
+        int sensitivity = MouseSensitivity.Percent;
+        _sensitivitySlider.value = sensitivity;
+        _sensitivityValue.text = sensitivity + "%";
     }
 
 

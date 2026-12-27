@@ -28,6 +28,12 @@ public class GameManager : MonoBehaviour
 
     private TextMeshProUGUI timerUI;
 
+    [SerializeField, Tooltip("Plays from the main menu until the bird is launched")]
+    private AudioSource menuMusic;
+
+    // False until the bird is launched for the first time
+    public bool HasStarted { get; private set; }
+
     private bool _isLoading;
     private void Awake()
     {
@@ -42,9 +48,21 @@ public class GameManager : MonoBehaviour
         }
         DontDestroyOnLoad(this.gameObject);
         score = 0;
+        SceneManager.sceneLoaded += PlayMenuMusic;
     }
 
-    
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= PlayMenuMusic;
+    }
+
+    // Goes on without a cut when the level is started from the menu
+    private void PlayMenuMusic(Scene scene, LoadSceneMode mode)
+    {
+        if ((scene.name == "MainMenu" || scene.name == "Level") && !menuMusic.isPlaying)
+            menuMusic.Play();
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -78,11 +96,30 @@ public class GameManager : MonoBehaviour
             SpawnRessource();
 
         timerUI = GameObject.FindGameObjectWithTag("TimerUI").GetComponent<TextMeshProUGUI>();
+        timerUI.text = Mathf.FloorToInt(gameDuration).ToString();
+        HasStarted = false;
+
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    public void OnBirdLaunched()
+    {
+        // The bird is launched again after each crash, the timer keeps running
+        if (HasStarted)
+            return;
+        HasStarted = true;
+
+        menuMusic.Stop();
+        LevelMusic levelMusic = FindAnyObjectByType<LevelMusic>();
+        if (levelMusic != null)
+            levelMusic.Play();
+
+        // No timer when the level is played directly from the editor
+        if (timerUI == null)
+            return;
         timer = Timer.Register(gameDuration,
             onUpdate: OnTimerUpdate,
             onComplete: OnTimerCompleted);
-
-        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
     public void AddPoints(int points)

@@ -1,9 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/MenuButton.uss" />
     <Style src="project://database/Assets/UI/MainMenu/MainMenu.uss?fileID=7433441132597879392&amp;guid=d503d7522cf40c548a39a8a0cd773bb9&amp;type=3#MainMenu" />
-    <ui:VisualElement style="flex-grow: 1; flex-direction: column; flex-shrink: 1; justify-content: flex-end; align-items: stretch; align-self: center; margin-bottom: 10%; width: 30%; height: 50%;">
-        <ui:Label tabindex="-1" text="MINUTE NEST" parse-escape-sequences="true" display-tooltip-when-elided="true" style="-unity-text-align: upper-center; font-size: 100px; -unity-font-style: bold; color: rgb(255, 255, 255); -unity-text-outline-width: 3px; -unity-text-outline-color: rgb(0, 0, 0); margin-bottom: 90%;" />
-        <ui:Button text="PLAY" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PlayButton" class="button" style="margin-bottom: 3%; font-size: 20px;" />
-        <ui:Button text="SETTINGS" parse-escape-sequences="true" display-tooltip-when-elided="true" name="OptionsButton" class="button" style="margin-bottom: 3%; font-size: 20px;" />
-        <ui:Button text="QUIT" parse-escape-sequences="true" display-tooltip-when-elided="true" name="QuitButton" class="button" style="background-color: rgb(80, 80, 80); font-size: 20px;" />
+    <ui:VisualElement name="MainMenu" class="main-menu">
+        <ui:Label text="MINUTE NEST" name="Title" class="main-menu__title" />
+        <ui:VisualElement name="Buttons" class="main-menu__buttons">
+            <ui:Button text="PLAY" name="PlayButton" class="menu-button menu-button--primary main-menu__button" />
+            <ui:Button text="SETTINGS" name="OptionsButton" class="menu-button main-menu__button" />
+            <ui:Button text="QUIT" name="QuitButton" class="menu-button main-menu__button" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

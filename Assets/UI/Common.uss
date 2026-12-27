@@ -1,0 +1,51 @@
+/* Loaded by the runtime theme: an opened dropdown list is drawn outside of its menu,
+   so the style sheet of that menu does not reach it. */
+
+/* Colors taken from the background pattern */
+:root {
+    --charcoal: rgb(38, 38, 38);
+    --charcoal-light: rgb(62, 62, 62);
+    --ink: rgb(12, 12, 12);
+    --twig: rgb(134, 84, 28);
+    --twig-light: rgb(186, 124, 52);
+    --shell: rgb(255, 241, 160);
+    --text: rgb(245, 240, 225);
+}
+
+/* Opened list of a dropdown */
+
+.unity-base-dropdown .unity-base-dropdown__container-outer {
+    margin-top: 4px;
+    background-color: var(--charcoal);
+    border-width: 2px;
+    border-color: var(--twig);
+    border-radius: 14px;
+}
+
+.unity-base-dropdown .unity-base-dropdown__container-inner {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    padding: 6px;
+}
+
+.unity-base-dropdown .unity-base-dropdown__item {
+    height: 36px;
+    padding: 0 10px;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0);
+    border-radius: 9px;
+}
+
+.unity-base-dropdown .unity-base-dropdown__item:hover {
+    background-color: var(--twig);
+}
+
+.unity-base-dropdown .unity-base-dropdown__label {
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: var(--text);
+}
+
+.unity-base-dropdown .unity-base-dropdown__checkmark {
+    -unity-background-image-tint-color: var(--shell);
+}

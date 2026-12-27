@@ -1,24 +1,26 @@
-.button {
-    margin-top: 0;
-    margin-bottom: 0;
-    margin-left: 0;
-    height: auto;
-    width: auto;
-    -unity-font: url('project://database/Library/unity%20default%20resources?fileID=10102&guid=0000000000000000e000000000000000&type=0#LegacyRuntime');
-    font-size: 200%;
-    -unity-text-align: upper-center;
-    background-color: rgb(80, 80, 80);
+.main-menu {
+    flex-grow: 1;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 35px;
+    padding-bottom: 80px;
+}
+
+.main-menu__title {
+    margin: 0;
+    padding: 0;
+    font-size: 100px;
     -unity-font-style: bold;
+    -unity-text-align: upper-center;
     color: rgb(255, 255, 255);
-    border-top-left-radius: 24px;
-    border-top-right-radius: 24px;
-    border-bottom-right-radius: 24px;
-    border-bottom-left-radius: 24px;
-    margin-right: 0;
-    padding-top: 1%;
-    padding-right: 1%;
-    padding-bottom: 1%;
-    padding-left: 1%;
-    -unity-background-image-tint-color: rgb(255, 255, 255);
-    -unity-background-scale-mode: stretch-to-fill;
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(0, 0, 0);
+}
+
+.main-menu__buttons {
+    width: 360px;
+}
+
+.main-menu__button {
+    margin: 0 0 14px 0;
 }

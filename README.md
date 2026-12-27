@@ -18,9 +18,9 @@ You can dash forward with the left mouse button to go faster, or slow down with 
 
 - Right Mouse Button : Fly slower
 
-- Left Mouse Button : Dash forward
+- Left Mouse Button : Take off (starts the timer), then dash forward
 
-- Mouse Movements : Turn camera around
+- Mouse Movements : Turn camera around (sensitivity can be changed in the settings)
 
 - Space : Bird vision, reveals the nearest twigs for a few seconds (then recharges)
 
