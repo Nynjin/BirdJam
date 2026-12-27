@@ -1,0 +1,32 @@
+/* Buttons shared by the menus, the colors come from Common.uss */
+
+.menu-button {
+    height: 56px;
+    font-size: 22px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    color: var(--text);
+    background-color: var(--charcoal-light);
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 28px;
+    transition-duration: 0.12s;
+}
+
+.menu-button:hover,
+.menu-button:focus {
+    border-color: var(--twig-light);
+}
+
+.menu-button:active {
+    scale: 0.96;
+}
+
+.menu-button--primary {
+    color: rgb(60, 34, 6);
+    background-color: var(--shell);
+}
+
+.menu-button--primary:hover {
+    background-color: rgb(255, 250, 215);
+}
